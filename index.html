@@ -1,0 +1,220 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ArifAhmed's Tic Tac Toe</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    min-height:100vh;
+    padding:20px;
+}
+
+.logo{
+    width:120px;
+    height:120px;
+    margin:15px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:4px;
+}
+
+.logo div{
+    background:#1e293b;
+    border:2px solid #334155;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:24px;
+    font-weight:bold;
+    border-radius:8px;
+}
+
+h1{
+    color:#ff7b00;
+    margin-bottom:10px;
+}
+
+.creator{
+    color:#cbd5e1;
+    margin-bottom:20px;
+}
+
+#status{
+    margin:20px;
+    font-size:22px;
+}
+
+.board{
+    display:grid;
+    grid-template-columns:repeat(3,100px);
+    gap:5px;
+    justify-content:center;
+    margin:20px auto;
+}
+
+.cell{
+    width:100px;
+    height:100px;
+    background:#1e293b;
+    border:2px solid #334155;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:42px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.cell:hover{
+    transform:scale(1.05);
+}
+
+button{
+    margin-top:20px;
+    padding:12px 24px;
+    background:#ff7b00;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+.footer{
+    margin-top:30px;
+    color:#94a3b8;
+}
+</style>
+</head>
+<body>
+
+<!-- Tic Tac Toe Logo -->
+<div class="logo">
+    <div>X</div>
+    <div>O</div>
+    <div>X</div>
+    <div>O</div>
+    <div>X</div>
+    <div>O</div>
+    <div>X</div>
+    <div>O</div>
+    <div>X</div>
+</div>
+
+<h1>🎮 ArifAhmed's Tic Tac Toe</h1>
+
+<p class="creator">
+    Made by Arif Ahmed (BlazeVerse)<br>
+    Gamer • Website Developer • Pterodactyl Panel Creator
+</p>
+
+<h2 id="status">Player X Turn</h2>
+
+<div class="board" id="board"></div>
+
+<button onclick="restartGame()">Restart Game</button>
+
+<div class="footer">
+    © 2026 ArifAhmed's Games
+</div>
+
+<script>
+const board = document.getElementById("board");
+const statusText = document.getElementById("status");
+
+let currentPlayer = "X";
+let gameActive = true;
+let gameState = ["","","","","","","","",""];
+
+const winConditions = [
+    [0,1,2],
+    [3,4,5],
+    [6,7,8],
+    [0,3,6],
+    [1,4,7],
+    [2,5,8],
+    [0,4,8],
+    [2,4,6]
+];
+
+for(let i=0;i<9;i++){
+    const cell = document.createElement("div");
+    cell.classList.add("cell");
+    cell.dataset.index = i;
+    cell.addEventListener("click", handleClick);
+    board.appendChild(cell);
+}
+
+function handleClick(){
+    const index = this.dataset.index;
+
+    if(gameState[index] !== "" || !gameActive) return;
+
+    gameState[index] = currentPlayer;
+    this.textContent = currentPlayer;
+
+    checkResult();
+}
+
+function checkResult(){
+    let won = false;
+
+    for(let condition of winConditions){
+        const [a,b,c] = condition;
+
+        if(
+            gameState[a] &&
+            gameState[a] === gameState[b] &&
+            gameState[a] === gameState[c]
+        ){
+            won = true;
+            break;
+        }
+    }
+
+    if(won){
+        statusText.textContent = `🎉 Player ${currentPlayer} Wins!`;
+        gameActive = false;
+        return;
+    }
+
+    if(!gameState.includes("")){
+        statusText.textContent = "🤝 Match Draw!";
+        gameActive = false;
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+    statusText.textContent = `Player ${currentPlayer} Turn`;
+}
+
+function restartGame(){
+    currentPlayer = "X";
+    gameActive = true;
+    gameState = ["","","","","","","","",""];
+
+    document.querySelectorAll(".cell").forEach(cell=>{
+        cell.textContent = "";
+    });
+
+    statusText.textContent = "Player X Turn";
+}
+</script>
+
+</body>
+</html>
+```
